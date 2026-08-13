@@ -2,6 +2,7 @@
 name = "mcp-test-runner"
 version = "1.1.0"
 edition = "2024"
+rust-version = "1.94.1"
 authors = ["James Karanja <james.karanja@zavora.ai>"]
 description = "Test Runner MCP Server — run unit, integration, and browser tests, get coverage reports, and collect logs"
 license = "Apache-2.0"

@@ -1,5 +1,14 @@
 # Test Runner MCP Server
 
+Requires Rust 1.94.1 and rmcp 3.1.2. The server supports both legacy MCP
+initialization and stateless 2026-07-28 discovery. Unit, integration, browser,
+targeted, and coverage runs use SEP-2663 task handles when the client advertises
+Tasks, with polling, cooperative cancellation, a 30-minute result TTL, and a
+500 ms suggested poll interval. Legacy clients retain synchronous execution.
+Task state is process-local, so clients must poll the same live process; an
+external task store is still required for restart/cross-replica durability.
+Tool discovery responses carry a one-hour public cache TTL.
+
 [![Crates.io](https://img.shields.io/crates/v/mcp-test-runner.svg)](https://crates.io/crates/mcp-test-runner)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![ADK-Rust Enterprise](https://img.shields.io/badge/ADK--Rust-Enterprise-purple.svg)](https://enterprise.adk-rust.com)
@@ -189,4 +198,4 @@ This server implements the [ADK MCP SDK](https://crates.io/crates/adk-mcp-sdk) c
 
 ## rmcp and MCP compatibility
 
-This server is built with [`rmcp` 3.1.2](https://github.com/modelcontextprotocol/rust-sdk/releases/tag/rmcp-v3.1.2) and requires Rust 1.88 or newer. The rmcp 3 rollout retains legacy MCP initialization compatibility and targets MCP protocol revisions `2025-11-25` and `2026-07-28`.
+This server is built with [`rmcp` 3.1.2](https://github.com/modelcontextprotocol/rust-sdk/releases/tag/rmcp-v3.1.2) and requires Rust 1.94.1 or newer. The rmcp 3 rollout retains legacy MCP initialization compatibility and targets MCP protocol revisions `2025-11-25` and `2026-07-28`.
